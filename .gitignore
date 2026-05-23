@@ -1,0 +1,16 @@
+# Build output
+build/
+*.o
+*.a
+*.so
+
+# SQLite database files (these are generated, not source)
+*.db
+*.db-journal
+*.db-wal
+
+# Editor / OS noise
+.vscode/
+.idea/
+*.swp
+.DS_Store
