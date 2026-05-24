@@ -1,9 +1,14 @@
 #include <iostream>
-#include "sqlite3.h"
+#include "testlog/db/Database.h"
 
 int main() {
-    std::cout << "testlog — Embedded Test Result Logger\n";
-    std::cout << "Linked against SQLite version: "
-              << sqlite3_libversion() << "\n";
+    try {
+        testlog::Database db("testlog.db");
+        db.execute("CREATE TABLE IF NOT EXISTS smoke_test (id INTEGER PRIMARY KEY);");
+        std::cout << "Database opened, foreign keys on, table created OK.\n";
+    } catch (const testlog::DatabaseError& e) {
+        std::cerr << "Error: " << e.what() << "\n";
+        return 1;
+    }
     return 0;
 }

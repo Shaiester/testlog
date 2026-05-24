@@ -8,7 +8,10 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(sqlite3 STATIC third_party/sqlite/sqlite3.c)
 target_include_directories(sqlite3 PUBLIC third_party/sqlite)
 
-add_executable(testlog src/main.cpp)
+add_executable(testlog
+    src/main.cpp
+    src/db/Database.cpp
+)
 target_include_directories(testlog PRIVATE include)
 target_link_libraries(testlog PRIVATE sqlite3)
 target_compile_options(testlog PRIVATE -Wall -Wextra)
