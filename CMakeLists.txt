@@ -11,6 +11,7 @@ target_include_directories(sqlite3 PUBLIC third_party/sqlite)
 add_executable(testlog
     src/main.cpp
     src/db/Database.cpp
+    src/db/Statement.cpp
 )
 target_include_directories(testlog PRIVATE include)
 target_link_libraries(testlog PRIVATE sqlite3)
