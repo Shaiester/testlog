@@ -12,6 +12,7 @@ add_executable(testlog
     src/main.cpp
     src/db/Database.cpp
     src/db/Statement.cpp
+    src/commands/cmd_init.cpp
 )
 target_include_directories(testlog PRIVATE include)
 target_link_libraries(testlog PRIVATE sqlite3)
