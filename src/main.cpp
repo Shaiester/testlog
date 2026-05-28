@@ -13,9 +13,11 @@ void print_usage() {
     std::cout << "testlog - Embedded Test Result Logger\n\n";
     std::cout << "Usage: testlog <command> [options]\n\n";
     std::cout << "Commands:\n";
-    std::cout << "  init        Create the database and schema\n\n";
+    std::cout << "  init                 Create the database and schema\n";
+    std::cout << "  build add  <opts>    Log a new firmware build\n";
+    std::cout << "  build list           List all logged builds\n\n";
     std::cout << "Global options:\n";
-    std::cout << "  --db <path> Database file to use (default: testlog.db)\n";
+    std::cout << "  --db <path>          Database file (default: testlog.db)\n";
 }
 
 }  // namespace
@@ -48,6 +50,18 @@ int main(int argc, char* argv[]) {
     try {
         if (command == "init") {
             return testlog::cmd_init(db_path, rest);
+        }
+        if (command == "build") {
+            if (rest.empty()) {
+                std::cerr << "Usage: testlog build <add|list> [options]\n";
+                return 1;
+            }
+            const std::string subcommand = rest[0];
+            const std::vector<std::string> subrest(rest.begin() + 1, rest.end());
+            if (subcommand == "add")  return testlog::cmd_build_add (db_path, subrest);
+            if (subcommand == "list") return testlog::cmd_build_list(db_path, subrest);
+            std::cerr << "Unknown build subcommand: '" << subcommand << "'\n";
+            return 1;
         }
         if (command == "--help" || command == "-h" || command == "help") {
             print_usage();
