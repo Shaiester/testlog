@@ -15,11 +15,13 @@ add_executable(testlog
     src/db/BuildRepository.cpp
     src/db/SuiteRepository.cpp
     src/db/RunRepository.cpp
+    src/db/ResultRepository.cpp
     src/cli/Args.cpp
     src/commands/cmd_init.cpp
     src/commands/cmd_build_add.cpp
     src/commands/cmd_build_list.cpp
     src/commands/cmd_run_add.cpp
+    src/commands/cmd_result_add.cpp
 )
 target_include_directories(testlog PRIVATE include)
 target_link_libraries(testlog PRIVATE sqlite3)
