@@ -19,7 +19,8 @@ void print_usage() {
     std::cout << "  run add    <opts>    Start a new test run\n";
     std::cout << "  run list   [--build] List runs, optionally filtered by build id\n";
     std::cout << "  run show   <id>      Show full details of a single run\n";
-    std::cout << "  result add <opts>    Log a single test result\n\n";
+    std::cout << "  result add <opts>    Log a single test result\n";
+    std::cout << "  stats      --build   Pass/fail rollup for all runs of a build\n\n";
     std::cout << "Global options:\n";
     std::cout << "  --db <path>          Database file (default: testlog.db)\n";
 }
@@ -54,6 +55,9 @@ int main(int argc, char* argv[]) {
     try {
         if (command == "init") {
             return testlog::cmd_init(db_path, rest);
+        }
+        if (command == "stats") {
+            return testlog::cmd_stats(db_path, rest);
         }
         if (command == "build") {
             if (rest.empty()) {

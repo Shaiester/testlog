@@ -72,7 +72,7 @@ int cmd_run_show(const std::string& db_path, const std::vector<std::string>& arg
     }
 
     std::cout << std::left
-              << std::setw(6)  << "STATUS"
+              << std::setw(8)  << "STATUS"
               << std::setw(35) << "TEST"
               << std::setw(10) << "DURATION"
               << "MESSAGE\n";
@@ -82,7 +82,7 @@ int cmd_run_show(const std::string& db_path, const std::vector<std::string>& arg
             ? std::to_string(r.duration_ms) + "ms"
             : "-";
         std::cout << std::left
-                  << std::setw(6)  << r.status
+                  << std::setw(8)  << r.status
                   << std::setw(35) << r.test_name
                   << std::setw(10) << duration
                   << r.message << "\n";

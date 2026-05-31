@@ -24,6 +24,7 @@ add_executable(testlog
     src/commands/cmd_run_list.cpp
     src/commands/cmd_run_show.cpp
     src/commands/cmd_result_add.cpp
+    src/commands/cmd_stats.cpp
 )
 target_include_directories(testlog PRIVATE include)
 target_link_libraries(testlog PRIVATE sqlite3)
