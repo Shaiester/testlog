@@ -8,14 +8,11 @@
 
 set -euo pipefail
 
-# Move to the project root regardless of where the script is invoked from.
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${SCRIPT_DIR}/.."
 
 DB="testlog.db"
 BIN="./build/testlog"
-
-# --- Setup ------------------------------------------------------------------
 
 echo ">>> Building testlog (if needed)..."
 if [[ ! -x "${BIN}" ]]; then
@@ -28,20 +25,14 @@ rm -f "${DB}"
 
 echo ">>> Initializing database..."
 "${BIN}" init
-
 echo
-
-# --- Builds -----------------------------------------------------------------
 
 echo ">>> Logging firmware builds..."
 "${BIN}" build add --version v1.2.0     --target STM32F407 --notes "sensor fusion baseline"
 "${BIN}" build add --version v1.2.1     --target STM32F407 --notes "hotfix: I2C timeout"
 "${BIN}" build add --version v1.3.0-rc1 --target STM32H743 --notes "port to Cortex-M7"
 "${BIN}" build add --version v1.3.0-rc1 --target STM32F103 --notes "regression on legacy target"
-
 echo
-
-# --- Runs and results -------------------------------------------------------
 
 echo ">>> Running regression suite against build 1 (v1.2.0)..."
 "${BIN}" run add --build 1 --suite regression --tester bchen > /dev/null
@@ -73,10 +64,7 @@ echo ">>> Running hil suite against build 3 (v1.3.0-rc1 on M7)..."
 "${BIN}" result add --run 4 --test test_encoder_quadrature   --status pass --duration 320  > /dev/null
 "${BIN}" result add --run 4 --test test_can_bus_arbitration  --status fail --duration 88 --message "lost arbitration on high-priority frame" > /dev/null
 "${BIN}" result add --run 4 --test test_imu_dma_throughput   --status pass --duration 510  > /dev/null
-
 echo
-
-# --- Show off ---------------------------------------------------------------
 
 echo ">>> testlog build list"
 echo "---"
