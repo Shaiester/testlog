@@ -20,11 +20,11 @@ Run #1
   Tester:  bchen
   Started: 2026-05-30T23:20:50.223Z
 STATUS  TEST                               DURATION  MESSAGE
-  pass    test_uart_baud_9600                12ms
-  pass    test_watchdog_reset                87ms
-  fail    test_spi_loopback                  45ms      expected ACK within 50ms, got timeout
-  skip    test_i2c_temp_sensor               -         sensor not present on this board
-  pass    test_adc_calibration               23ms
+pass    test_uart_baud_9600                12ms
+pass    test_watchdog_reset                87ms
+fail    test_spi_loopback                  45ms      expected ACK within 50ms, got timeout
+skip    test_i2c_temp_sensor               -         sensor not present on this board
+pass    test_adc_calibration               23ms
 Summary: 5 total, 3 pass, 1 fail, 1 skip
 $ testlog stats --build 1
 Stats for build #1 (v1.2.0 on STM32F407):
@@ -38,7 +38,7 @@ Stats for build #1 (v1.2.0 on STM32F407):
 
 ## What this project demonstrates
 
-I built testlog to exercise the skills I'd actually use writing C++ tooling in an embedded or defense context — the kind of internal tool an engineer, any firmware team might build to replace a results-tracking spreadsheet. Concretely, it demonstrates:
+I built testlog to exercise the skills I'd actually use writing C++ tooling in an embedded or defense context — the kind of internal tool an engineer or any firmware team might build to replace a results-tracking spreadsheet. Concretely, it demonstrates:
 
 - **Modern C++17:** RAII for all resource management, deleted copy / explicit move semantics on resource-owning types, `std::optional` for fallible lookups, range-based for loops, raw string literals, structured bindings, namespace-private helpers.
 - **SQLite C API integration without an ORM:** prepared statements compiled once and reused, type-specific parameter binding, explicit NULL handling on both bind and read paths, foreign-key enforcement enabled per connection, transactional safety guarantees.
