@@ -75,4 +75,59 @@ std::optional<TestRun> RunRepository::find_by_id(int64_t id) {
     return r;
 }
 
+std::vector<RunSummary> RunRepository::list_summaries(std::optional<int64_t> build_id) {
+    std::string sql =
+        "SELECT r.id, r.build_id, b.version, b.target, s.name, r.tester, r.started_at "
+        "FROM test_runs r "
+        "INNER JOIN builds b      ON r.build_id = b.id "
+        "INNER JOIN test_suites s ON r.suite_id = s.id ";
+    if (build_id.has_value()) {
+        sql += "WHERE r.build_id = ? ";
+    }
+    sql += "ORDER BY r.started_at DESC;";
+
+    Statement stmt(db_, sql);
+    if (build_id.has_value()) {
+        stmt.bind(1, *build_id);
+    }
+
+    std::vector<RunSummary> results;
+    while (stmt.step()) {
+        RunSummary s;
+        s.id            = stmt.column_int64(0);
+        s.build_id      = stmt.column_int64(1);
+        s.build_version = stmt.column_text(2);
+        s.build_target  = stmt.column_text(3);
+        s.suite_name    = stmt.column_text(4);
+        s.tester        = stmt.column_text(5);
+        s.started_at    = stmt.column_text(6);
+        results.push_back(s);
+    }
+    return results;
+}
+
+std::optional<RunSummary> RunRepository::find_summary_by_id(int64_t id) {
+    Statement stmt(db_,
+        "SELECT r.id, r.build_id, b.version, b.target, s.name, r.tester, r.started_at "
+        "FROM test_runs r "
+        "INNER JOIN builds b      ON r.build_id = b.id "
+        "INNER JOIN test_suites s ON r.suite_id = s.id "
+        "WHERE r.id = ?;");
+    stmt.bind(1, id);
+
+    if (!stmt.step()) {
+        return std::nullopt;
+    }
+
+    RunSummary s;
+    s.id            = stmt.column_int64(0);
+    s.build_id      = stmt.column_int64(1);
+    s.build_version = stmt.column_text(2);
+    s.build_target  = stmt.column_text(3);
+    s.suite_name    = stmt.column_text(4);
+    s.tester        = stmt.column_text(5);
+    s.started_at    = stmt.column_text(6);
+    return s;
+}
+
 }  // namespace testlog

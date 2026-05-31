@@ -17,6 +17,8 @@ void print_usage() {
     std::cout << "  build add  <opts>    Log a new firmware build\n";
     std::cout << "  build list           List all logged builds\n";
     std::cout << "  run add    <opts>    Start a new test run\n";
+    std::cout << "  run list   [--build] List runs, optionally filtered by build id\n";
+    std::cout << "  run show   <id>      Show full details of a single run\n";
     std::cout << "  result add <opts>    Log a single test result\n\n";
     std::cout << "Global options:\n";
     std::cout << "  --db <path>          Database file (default: testlog.db)\n";
@@ -67,12 +69,14 @@ int main(int argc, char* argv[]) {
         }
         if (command == "run") {
             if (rest.empty()) {
-                std::cerr << "Usage: testlog run <add> [options]\n";
+                std::cerr << "Usage: testlog run <add|list|show> [options]\n";
                 return 1;
             }
             const std::string subcommand = rest[0];
             const std::vector<std::string> subrest(rest.begin() + 1, rest.end());
-            if (subcommand == "add") return testlog::cmd_run_add(db_path, subrest);
+            if (subcommand == "add")  return testlog::cmd_run_add (db_path, subrest);
+            if (subcommand == "list") return testlog::cmd_run_list(db_path, subrest);
+            if (subcommand == "show") return testlog::cmd_run_show(db_path, subrest);
             std::cerr << "Unknown run subcommand: '" << subcommand << "'\n";
             return 1;
         }

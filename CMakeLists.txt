@@ -21,6 +21,8 @@ add_executable(testlog
     src/commands/cmd_build_add.cpp
     src/commands/cmd_build_list.cpp
     src/commands/cmd_run_add.cpp
+    src/commands/cmd_run_list.cpp
+    src/commands/cmd_run_show.cpp
     src/commands/cmd_result_add.cpp
 )
 target_include_directories(testlog PRIVATE include)

@@ -37,4 +37,16 @@ struct TestResult {
     std::string message;
 };
 
+// A flattened view of a run together with its build and suite,
+// for list and show commands that need all three at once.
+struct RunSummary {
+    int64_t     id = 0;
+    int64_t     build_id = 0;
+    std::string build_version;
+    std::string build_target;
+    std::string suite_name;
+    std::string tester;
+    std::string started_at;
+};
+
 }  // namespace testlog
